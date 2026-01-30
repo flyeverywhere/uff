@@ -1,0 +1,64 @@
+/* Dark, minimal background and clean HUD styling */
+:root {
+  --bg: #0b0f14;
+  --fg: #e6e6e6;
+  --accent: #7dd3fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+#webcam {
+  position: fixed;
+  left: -9999px; /* hide off-screen but keep running */
+  top: -9999px;
+  width: 640px;
+  height: 480px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  backdrop-filter: blur(6px);
+  background: color-mix(in oklab, var(--bg) 80%, #1b2634 20%);
+  border: 1px solid #1f2a37;
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+
+#hud .status {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+#hud .status #gesture {
+  color: var(--accent);
+}
+
+#hud .help {
+  opacity: 0.8;
+}

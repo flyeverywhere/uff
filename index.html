@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gesture-Controlled Particles</title>
+    <!-- Styles for dark, minimal UI -->
+    <link rel="stylesheet" href="styles.css" />
+    <!-- MediaPipe Hands (gesture/hand tracking) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.min.js"></script>
+  </head>
+  <body>
+    <!-- Hidden webcam video; frames are fed to MediaPipe Hands -->
+    <video id="webcam" autoplay playsinline muted></video>
+
+    <!-- Fullscreen canvas where particles live -->
+    <canvas id="scene"></canvas>
+
+    <!-- On-screen helper text -->
+    <div id="hud">
+      <div class="status">
+        Gesture: <span id="gesture">—</span>
+      </div>
+      <div class="help">
+        Open palm → swarm • ✌ peace → "I LOVE YOU" • 🫰 pinch → heart
+      </div>
+    </div>
+
+    <!-- Main application logic -->
+    <script src="app.js"></script>
+  </body>
+  </html>
